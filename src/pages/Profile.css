@@ -1,0 +1,174 @@
+.profile-container {
+  width: 100%;
+  min-height: 100vh;
+  /* lighter background gradient to be less dark */
+  background: linear-gradient(135deg, #efe6d2 0%, #90a089 100%);
+  box-sizing: border-box;
+  padding: 40px 0; /* vertical spacing; horizontal spacing via inner wrapper */
+  display: flex;
+  justify-content: center; /* centers inner-wrapper horizontally */
+}
+
+/* ensure root-level elements occupy full width so full-bleed bg can expand */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* inner wrapper keeps content readable while bg spans full width */
+.profile-inner {
+  width: 100%;
+  max-width: 1100px; /* center content like the desired design */
+  margin: 0 auto;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* top grid splits left information (title + stats) and right project list */
+.top-grid{
+  display:grid;
+  grid-template-columns: 1fr; /* single column so header, stats and projects stack vertically */
+  gap: 28px;
+  align-items:start;
+}
+.left-panel{display:flex;flex-direction:column;gap:18px}
+.right-panel{display:flex;flex-direction:column;gap:12px}
+
+/* make title more reasonable and prevent it from being too large */
+.profile-header h1{font-size:36px;line-height:1.05;margin:0}
+.profile-header p{font-size:15px;margin-top:8px;opacity:0.95}
+
+.profile-header{align-items:flex-start}
+.profile-header > div:first-child{max-width:420px}
+.profile-header > div:last-child{margin-left:auto}
+
+.stat{min-width:120px}
+.profile-stats{gap:14px}
+
+/* basic reusable styles (modal/form/button/etc) */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-inner{background:rgba(255, 255, 255, 0.95);padding:32px;border-radius:12px;max-width:680px;width:100%;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto}
+.form label{display:block;margin-bottom:8px;color:#333;font-weight:500}
+.form input,.form select,.form textarea{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;margin-top:6px;font-size:0.95rem;background-color:#f9f9f9}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:#647859;background-color:#fff}
+.form textarea{font-family:inherit;resize:vertical}
+.row{display:flex;gap:10px}
+.row label{flex:1}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+
+.btn{padding:8px 12px;border-radius:6px;border:1px solid transparent;background:#fff;cursor:pointer}
+.btn.primary{background:var(--primary, #647859);color:#fff;border-color:rgba(0,0,0,0.06)}
+.btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+.muted{color:#666}
+.small{font-size:0.95rem}
+
+/* header and stats inside the inner wrapper */
+.profile-header{display:flex;justify-content:space-between;align-items:center}
+.profile-header h1{margin:0;color:#fff}
+.profile-header p{margin:0;color:#f2f2f2}
+
+/* === USER PROFILE CARD === */
+.user-profile-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(24, 39, 56, 0.06);
+  margin-bottom: 12px;
+}
+
+.user-profile-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-photo {
+  flex-shrink: 0;
+}
+
+.user-photo img,
+.user-photo-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #647859, #90a089);
+  color: white;
+}
+
+.user-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-info h2 {
+  margin: 0 0 4px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.user-profession {
+  margin: 4px 0;
+  color: #647859;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.user-email {
+  margin: 4px 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.user-bio {
+  margin: 8px 0 0 0;
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+.profile-stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1;background:#f6f7fb;padding:12px;border-radius:8px;text-align:center}
+.stat-value{font-size:1.6rem;font-weight:700}
+.stat-box{background-color:rgba(255,255,255,0.9);box-shadow:0 6px 15px rgba(0,0,0,0.06);border-radius:12px;width:250px;height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+
+.project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:20px;width:100%}
+
+/* main grid: projects + sidebar */
+.main-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start;margin-top:8px}
+.projects-column{min-width:0}
+.sidebar{background:transparent}
+.section-title{margin:0 0 12px 8px;color:#fff}
+.upcoming-list{list-style:none;padding:0;margin:0}
+.upcoming-item{background:rgba(255,255,255,0.95);padding:10px;border-radius:8px;margin-bottom:8px}
+.project-card{background:#fff;border:1px solid #eef;padding:16px;border-radius:10px;cursor:pointer;transition:transform .12s;box-shadow:0 8px 20px rgba(24,39,56,0.06)}
+.project-card:hover{transform:translateY(-6px)}
+.meta{display:flex;gap:8px;font-size:0.85rem;color:#666;margin-top:8px}
+
+@media (max-width:640px){
+  .row{flex-direction:column}
+  .profile-inner{padding:0 12px}
+  .profile-stats{flex-direction:column;align-items:center}
+}
+
+/* responsiveness: collapse main grid to single column on medium screens */
+@media (max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .project-list{grid-template-columns:1fr}
+}
